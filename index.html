@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classic Tetris</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <div class="heading">
+        <p class="eyebrow">Classic Arcade</p>
+        <h1>Tetris</h1>
+        <p class="subcopy">Clear lines, keep the stack below the top, and use the original tetromino names.</p>
+      </div>
+
+      <div class="layout">
+        <div class="board-wrap">
+          <canvas id="board" width="300" height="600" aria-label="Tetris playfield"></canvas>
+          <button id="restartButton" class="restart-button" type="button">Restart Game</button>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card">
+            <p class="label">Score</p>
+            <p id="score" class="value">0</p>
+          </div>
+
+          <div class="card">
+            <p class="label">Next Piece</p>
+            <canvas id="next" width="120" height="120" aria-label="Next tetromino preview"></canvas>
+            <p id="nextPieceName" class="piece-name">Hero/Line Piece</p>
+          </div>
+
+          <div class="card">
+            <p class="label">Controls</p>
+            <ul class="controls">
+              <li>Left/Right: Move</li>
+              <li>Down: Soft drop</li>
+              <li>Up or X: Rotate</li>
+              <li>Space: Hard drop</li>
+              <li>R: Restart</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <p class="label">Tetrominoes</p>
+            <ul class="pieces">
+              <li>Hero/Line Piece</li>
+              <li>Smashboy/Square</li>
+              <li>Teewee</li>
+              <li>Rhode Island Z</li>
+              <li>Cleveland Z</li>
+              <li>Blue Ricky</li>
+              <li>Orange Ricky</li>
+            </ul>
+          </div>
+
+          <p id="status" class="status" aria-live="polite">Game in progress.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

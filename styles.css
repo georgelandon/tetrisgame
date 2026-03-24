@@ -1,0 +1,172 @@
+:root {
+  --bg: #f3efe2;
+  --panel: #fffaf0;
+  --ink: #1d1d1d;
+  --muted: #5e5a52;
+  --accent: #b24c2f;
+  --accent-dark: #85361f;
+  --grid: #d6cfbf;
+  --shadow: rgba(29, 29, 29, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(178, 76, 47, 0.14), transparent 35%),
+    linear-gradient(180deg, #f6f2e6 0%, #ece4d3 100%);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(980px, 100%);
+  background: var(--panel);
+  border: 1px solid rgba(29, 29, 29, 0.1);
+  box-shadow: 0 20px 60px var(--shadow);
+  padding: 28px;
+}
+
+.heading {
+  margin-bottom: 24px;
+}
+
+.eyebrow,
+.label {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 0.95;
+}
+
+.subcopy {
+  margin: 0;
+  max-width: 48rem;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 300px) minmax(240px, 320px);
+  gap: 24px;
+  align-items: start;
+}
+
+.board-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1)),
+    #f8f3e8;
+  border: 2px solid rgba(29, 29, 29, 0.85);
+}
+
+#next {
+  max-width: 120px;
+}
+
+.sidebar {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid rgba(29, 29, 29, 0.12);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.value,
+.piece-name,
+.status {
+  margin: 0;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.piece-name {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.controls,
+.pieces {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.restart-button {
+  border: 0;
+  background: var(--accent);
+  color: #fff9f0;
+  padding: 12px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.restart-button:hover,
+.restart-button:focus-visible {
+  background: var(--accent-dark);
+}
+
+.status {
+  color: var(--muted);
+  min-height: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .status {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 12px;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+}
